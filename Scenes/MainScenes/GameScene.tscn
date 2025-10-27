@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvk4j41qt7o4n"]
+
+[ext_resource type="Script" uid="uid://un6b2etxh7ej" path="res://Scenes/MainScenes/GameScene.gd" id="1_68uyl"]
+[ext_resource type="PackedScene" uid="uid://buirh5vye083v" path="res://Scenes/MainScenes/Main1.tscn" id="1_ianr5"]
+
+[node name="GameScene" type="Node3D"]
+script = ExtResource("1_68uyl")
+
+[node name="World" parent="." instance=ExtResource("1_ianr5")]

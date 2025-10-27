@@ -1,0 +1,85 @@
+[gd_scene load_steps=13 format=3 uid="uid://bs2dodcfr2mmp"]
+
+[ext_resource type="Script" uid="uid://b80uv74a13x7c" path="res://Scenes/MainScenes/enemy.gd" id="1_5d47r"]
+[ext_resource type="Script" uid="uid://b7w2mkkpmykee" path="res://Scenes/MainScenes/enemy_test.gd" id="1_bt0ga"]
+[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="2_v4bbn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bt0ga"]
+sky_top_color = Color(0.90519345, 0.8110077, 0.9458162, 1)
+sky_horizon_color = Color(1.1210105, 1.089714, 1.1144162, 1)
+ground_horizon_color = Color(1.1210105, 1.089714, 1.1144162, 1)
+
+[sub_resource type="Sky" id="Sky_reosk"]
+sky_material = SubResource("ProceduralSkyMaterial_bt0ga")
+
+[sub_resource type="Environment" id="Environment_3nih0"]
+background_mode = 2
+sky = SubResource("Sky_reosk")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bt0ga"]
+vertices = PackedVector3Array(-0.51116943, 0.45511332, -1.1557617, -0.51116943, 0.45511332, 0.5942383, 0.48883057, 0.45511332, 0.5942383, 0.48883057, 0.45511332, -1.1557617)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reosk"]
+size = Vector3(2.0133362, 0.06225586, 2.5932617)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5d47r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bt0ga"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ifxj4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5d47r"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_bt0ga")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3nih0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0.53067994, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+navigation_mesh = SubResource("NavigationMesh_bt0ga")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004501343, -0.013758739, -0.35913086)
+shape = SubResource("BoxShape3D_reosk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D"]
+mesh = SubResource("PlaneMesh_5d47r")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(0.20000002, 0, 0, 0, 0.20000002, 0, 0, 0, 0.20000002, 0, 0.08425385, 0.08104857)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03898283, -0.36074886)
+mesh = SubResource("BoxMesh_bt0ga")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004501343, 0.037813585, -0.35913086)
+shape = SubResource("BoxShape3D_reosk")
+
+[node name="Character" parent="." instance=ExtResource("2_v4bbn")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -0.67478645, -0.0098667145, -1.7173467)
+
+[node name="enemy" type="CharacterBody3D" parent="." groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0991808, 0.15777135, 0)
+script = ExtResource("1_5d47r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="enemy"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.08661747, 0)
+mesh = SubResource("CapsuleMesh_ifxj4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="enemy"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.08661747, 0)
+shape = SubResource("CapsuleShape3D_5d47r")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="enemy"]
